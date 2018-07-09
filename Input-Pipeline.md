@@ -236,13 +236,13 @@ def getAnchorsForPixelPoint(i,j,width,height):
 
 One tip during the loading of input pipeline is to __always__ try to visualise what you're doing. let's visualise our anchors for an image. The compression factor has been bumped up to not let the anchors crowd each other too much.
 
-![Anchors]( ./wiki/images/anchors.png "Anchors")
+![Anchors]( https://github.com/karanchahal/object-detection/tree/develop/wiki/images/anchors.png "Anchors")
 
 ### Anchors Centers
 
 We can also visualise anchor centers here
 
-![Anchors]( ./wiki/images/anchorc.png "Anchors")
+![Anchors]( https://github.com/karanchahal/object-detection/tree/develop/wiki/images/anchorc.png "Anchors")
 
 ## Conclusion
 
