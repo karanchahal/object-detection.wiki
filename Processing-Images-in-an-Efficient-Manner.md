@@ -11,9 +11,7 @@ The one _disadvantage_ of using OpenCV is it has really _bad/obscure documentati
 For those who're looking for comparisons between opencv and other libraries , [this](https://www.kaggle.com/vfdev5/pil-vs-opencv) might come in handy. read more about OpenCV [here](https://opencv.org/)
 
 
-# Building OpenCV
-
-# Operations
+# Core Beliefs For Our Images
 
 Here, we list simple transformations done using OpenCV in the Python API. We keep a few core principles when interacting with images.
 
@@ -24,7 +22,7 @@ Here, we list simple transformations done using OpenCV in the Python API. We kee
 
 These principles are very __important__ as we won't have deal with confusing bugs later on if we follow them strictly.
 
-## Reading an Image
+# Reading an Image
 
 We read in an image using the standard OpenCV function
 
@@ -46,11 +44,11 @@ cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
 So to sum it up, after reading an image , we always get a __float32 numpy array__
 
-## Resizing the Image
+# Resizing the Image
 
 Resizing the image is one of the most important transformations in Computer Vision algorithms. 
 
-### Objective
+## Objective
 
 ``` Resize an image such that the smallest side is of some side x, while preserving the aspect ratio```
 
@@ -58,7 +56,7 @@ We can then input these resized images into our model.
 
 Some questions on the validity of this approach are:
 
-#### What about the images that are too small to be resized to this size ?
+### What about the images that are too small to be resized to this size ?
 
 The images could turn out to be extremely blurred / choppy and won't result in good predictions. 
 
@@ -66,7 +64,7 @@ A __solution__ to this could be
 
 1. Allow sides of input images to be greater than certain values, eg: smallest side should be larger than 200 pixels.
 
-#### Guiding Statement
+### Guiding Statement
 
 The computer vision module should be able to consume images of varying sizes. If an image is of high quality, we don't want to compress that image and loose all of the detail.
 
@@ -99,6 +97,38 @@ ratio = float(h/w)
 target_height = int(ratio*size)
 return cv2.resize(image,(size,target_height), interpolation=interpolation)
 ```
+
+## Side Effect of Resizing
+
+Since we're building an object detection framework. Our training data has 2 objects.
+
+1. Image
+2. Bounding Box Coordinates
+
+Hence, when we actually perform the resizing of the image to a fixed size, we need to __modify our bounding box coordinates__ too ! If not the bounding box coordinates would not be compatible with the resized image and our network may get confused.
+
+So our training pipeline so far will look like something like this.
+
+```python
+for image in dataset:
+    h,w = image.size
+    image = resize(image,224)
+    new_h,new_w = image.size
+    
+    width_offsets, height_offsets = calculateOffsets(h,w,new_h,new_w)
+    
+    # make prediction
+    x,y,width,height = ObjectDetectionModel(image) # assuming image has only one object in it
+    
+    x = x*width_offset
+    y = y*height_offset
+    width = width*width_offset
+    height = height*height_offset
+
+```
+
+Hence, we modify the bounding box coordinates that we get through prediction to fit the original image's dimensions.
+
 
 
 
