@@ -15,12 +15,14 @@ For those who're looking for comparisons between opencv and other libraries , [t
 
 # Operations
 
-Here, we list simple transformations done using OpenCV in the Python API. We keep a few core princicples when interacting with images.
+Here, we list simple transformations done using OpenCV in the Python API. We keep a few core principles when interacting with images.
 
 1. The images should be __numpy__ arrays
 2. The images should be in __RGB__ format.
 3. Images should be __normalised__ between 0 and 1. That is we divide the image pixels by 255.
+4. Images of type numpy will have the shape __(height,width,channels)__ . (Batch size to be decided later)
 
+These principles are very __important__ as we won't have deal with confusing bugs later on if we follow them strictly.
 
 ## Reading an Image
 
@@ -43,3 +45,62 @@ cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 ```
 
 So to sum it up, after reading an image , we always get a __float32 numpy array__
+
+## Resizing the Image
+
+Resizing the image is one of the most important transformations in Computer Vision algorithms. 
+
+### Objective
+
+``` Resize an image such that the smallest side is of some side x, while preserving the aspect ratio```
+
+We can then input these resized images into our model.
+
+Some questions on the validity of this approach are:
+
+#### What about the images that are too small to be resized to this size ?
+
+The images could turn out to be extremely blurred / choppy and won't result in good predictions. 
+
+A __solution__ to this could be 
+
+1. Allow sides of input images to be greater than certain values, eg: smallest side should be larger than 200 pixels.
+
+#### Guiding Statement
+
+The computer vision module should be able to consume images of varying sizes. If an image is of high quality, we don't want to compress that image and loose all of the detail.
+
+Generally our computer vision algorithms should have the capability to recognise images at various scales. This is possible with the FPN network  described [here](https://arxiv.org/abs/1612.03144).
+
+Hence, a mechanism to input images of scales ranging from __224-1000 pixels__ could be a good solution. By _scales_, we mean the shortest side of the image. This criteria leads to a change of how our deep learning models will be architected but that is a problem for an other time. For those who are interested, look up __Global Average Softmax__.
+
+
+Anyway back to the question on resizing the image.
+
+We need to construct a function that resizes the image such that the length of the shortest side should be x. OpenCV provides a nice function for just that.
+
+```python
+cv2.resize(image,(target_width,target_height),interpolation=interpolation)
+```
+
+To preserve aspect ratio, we find out the target height or width for some size .
+
+Eg: If the size we want to resize down to is 224. We calculate aspect ratio before resizing
+
+```
+ratio = height/width
+```
+
+And then we multiply/divide the longer side by this ratio depending on whether the longer side is height/width.
+
+In this example, our shorter side is the width. Hence our resizing operation will be:
+```python
+ratio = float(h/w)
+target_height = int(ratio*size)
+return cv2.resize(image,(size,target_height), interpolation=interpolation)
+```
+
+
+
+
+
