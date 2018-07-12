@@ -80,7 +80,7 @@ def loadImageNode(id):
 ```
 
 The __image Node__ will be of the following format
-```json
+```
 {
     'date_captured': '2013-11-20 05:50:03', 
     'height': 512,
@@ -110,7 +110,7 @@ def getBoundingBoxCoords(id):
 
 We get a response as follows for bounding boxes. We extract the bbox array from this json response and return the list of bounding box coordinates
 
-```json
+```
 [
     {
         'bbox': [132.99, 21.03, 315.59, 110.4], 
