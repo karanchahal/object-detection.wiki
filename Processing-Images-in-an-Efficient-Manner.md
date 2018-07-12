@@ -15,6 +15,31 @@ For those who're looking for comparisons between opencv and other libraries , [t
 
 # Operations
 
-Here, we list simple transformations done using OpenCV in the Python API
+Here, we list simple transformations done using OpenCV in the Python API. We keep a few core princicples when interacting with images.
+
+1. The images should be __numpy__ arrays
+2. The images should be in __RGB__ format.
+3. Images should be __normalised__ between 0 and 1. That is we divide the image pixels by 255.
+
 
 ## Reading an Image
+
+We read in an image using the standard OpenCV function
+
+```python
+flags = cv2.IMREAD_UNCHANGED+cv2.IMREAD_ANYDEPTH+cv2.IMREAD_ANYCOLOR # flags for images
+img = cv2.imread('path-to-file.jpg',flags)
+```
+
+We read in an image and then normalise it by dividing the pixels by 255. We also convert them into float32 values.
+```python
+im = cv2.imread(str(path), flags).astype(np.float32)/255
+```
+
+OpenCV always returns an image in a Numpy array format and in the __BGR__ format. This is especially important, all other libraries expect the image to be in __RBG__ format. Hence, we always convert images read to the RGB format for uniformity.
+
+```python
+cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+```
+
+So to sum it up, after reading an image , we always get a __float32 numpy array__
