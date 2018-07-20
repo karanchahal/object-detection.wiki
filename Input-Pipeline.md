@@ -270,7 +270,6 @@ We can also visualise __anchor centres__ here
 ![Anchors]( https://raw.githubusercontent.com/karanchahal/object-detection/develop/wiki/images/anchorc.png "Anchors")
 
 
-
 # Calculating Targets for These Anchors
 
 Now, that we have generated our anchors for a single image, there are two things we want the network to predict for each anchor.
@@ -291,6 +290,8 @@ We want to calculate the probability of an anchor _belonging to_ an object class
 To calculate this __degree of overlap__ we use IOU as the metric.
 
 ### Intersection over Union (IOU)
+
+![IOU](https://www.pyimagesearch.com/wp-content/uploads/2016/09/iou_equation.png)
 
 IOU provides a very nice way of measuring how much an object overlaps with another object. 
 
