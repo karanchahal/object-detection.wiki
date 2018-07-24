@@ -10,3 +10,7 @@
 
 # Batch Sizes
 
+# Visualisation
+
+# Test Loss vs Train Loss
+
