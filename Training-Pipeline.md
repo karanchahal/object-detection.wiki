@@ -50,17 +50,22 @@ def findLR(model, optimizer, criterion, trainloader, final_value=10, init_value=
       having the losses.
       
       Arguments:
-      1. final_value:  Final value of learning rate
-      2. init_value: Starting learning rate.
+      1. model -  (torch.nn.Module) The deep learning pytorch network.
+      2. optimizer: (torch.optim) The optimiser for the model eg: SGD,CrossEntropy etc
+      3. criterion: (torch.nn) The loss function that is used for the model.
+      4. trainloader: (torch.utils.data.DataLoader) The data loader that loads data in batches for input into model 
+      5. final_value: (float) Final value of learning rate
+      6. init_value: (float) Starting learning rate.
       
       Returns:
        Nothing
        
       Plots a matplotlib graph
+      
     '''
     model.train()
     
-    num = len(trainloader) - 1
+    num = len(trainloader) - 1 # total number of batches
     mult = (final_value / init_value) ** (1/num)
     
     losses = []
@@ -92,7 +97,6 @@ def findLR(model, optimizer, criterion, trainloader, final_value=10, init_value=
         lrs.append(math.log10(lr))
         losses.append(smoothed_loss)
         
-        
         # Stop if the loss is exploding
         if batch_num > 1 and smoothed_loss > 4 * best_loss:
             break
@@ -104,11 +108,21 @@ def findLR(model, optimizer, criterion, trainloader, final_value=10, init_value=
         # update learning rate
         lr = mult*lr
         
-    
-    plt.plot(losses,lrs)
+    plt.xlabel('Learning Rates')
+    plt.ylabel('Losses')
+    plt.plot(lrs,losses)
+    plt.show()
 ```
 
 ## One cycle Policy
+
+The one cycle policy states the one can converge a model in far lesser time than the norm, hence achieving something called __superconvergence__. An example of __superconvergence__ is in training the cifar10 dataset.
+Using the _1 Cycle Policy_, the network is converged to a 93% accuracy in as less as 20 epochs with a batch size of 150.
+
+This is vastly better than the 500 epochs using the manual learning rate steps of __0.1 for 1-150 epochs__, __0.01 to 150-300 epochs__ to __0.001 to 300-500 epochs__ with a batch size of 150.
+
+All results have been tested on the Colab notebook with a single GPU (Nvidia Tesla K80) of ~11 GB.
+
 
 # Learning Rates
 
